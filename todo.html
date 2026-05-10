@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav><a href="index.html">Back Home</a></nav>
+    <div class="box">
+        <h2>My Tasks</h2>
+        <input type="text" id="taskInput" placeholder="What needs to be done?">
+        <button onclick="addTask()">Add</button>
+        <ul id="taskList" style="text-align: left; margin-top: 20px;"></ul>
+    </div>
+
+    <script>
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const list = document.getElementById('taskList');
+            
+            if (input.value !== "") {
+                const li = document.createElement('li'); // [cite: 384]
+                li.innerHTML = input.value + ' <button style="background:red; padding:2px 5px; margin-left:10px;">X</button>';
+                
+                // Delete function
+                li.querySelector('button').onclick = function() {
+                    li.remove(); // [cite: 399]
+                };
+
+                list.appendChild(li); // [cite: 394]
+                input.value = ""; 
+            }
+        }
+    </script>
+</body>
+</html>

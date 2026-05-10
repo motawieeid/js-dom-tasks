@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Table</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav><a href="index.html">Back Home</a></nav>
+    <div class="box" style="max-width: 600px;">
+        <h2>Simple Data Table</h2>
+        <div id="tablePlace"></div>
+    </div>
+
+    <script>
+        const students = [
+            {id: 1, name: "Ahmed", grade: "A"},
+            {id: 2, name: "Sara", grade: "B+"},
+            {id: 3, name: "Ali", grade: "A-"}
+        ];
+
+        function createTable() {
+            const container = document.getElementById('tablePlace');
+            const table = document.createElement('table'); // [cite: 761]
+            
+            // Header
+            table.innerHTML = "<tr><th>ID</th><th>Name</th><th>Grade</th></tr>";
+
+            // Rows
+            students.forEach(s => {
+                const row = `<tr><td>${s.id}</td><td>${s.name}</td><td>${s.grade}</td></tr>`;
+                table.innerHTML += row;
+            });
+
+            container.appendChild(table);
+        }
+        window.onload = createTable;
+    </script>
+</body>
+</html>

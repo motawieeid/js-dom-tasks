@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Color Palette</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav><a href="index.html">Back Home</a></nav>
+    <div class="box">
+        <h2>Color Generator</h2>
+        <button onclick="makePalette()">Generate New Colors</button>
+        <div id="palette"></div>
+    </div>
+
+    <script>
+        function makePalette() {
+            const container = document.getElementById('palette');
+            container.innerHTML = ''; 
+
+            for(let i=0; i<4; i++) {
+                const r = Math.floor(Math.random() * 256);
+                const g = Math.floor(Math.random() * 256);
+                const b = Math.floor(Math.random() * 256);
+                const color = `rgb(${r},${g},${b})`;
+
+                const div = document.createElement('div');
+                div.className = 'color-swatch';
+                div.style.backgroundColor = color; // [cite: 331]
+                div.title = "Click to copy color code";
+                
+                div.onclick = function() {
+                    alert("Color code: " + color);
+                };
+
+                container.appendChild(div);
+            }
+        }
+        window.onload = makePalette;
+    </script>
+</body>
+</html>
